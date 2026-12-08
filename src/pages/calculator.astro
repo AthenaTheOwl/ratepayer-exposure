@@ -103,7 +103,7 @@ const years = [...VALID_YEARS];
 
     <div class="sources" id="sources" hidden>
       <strong>sources for this result:</strong>
-      <ul id="sources-list"></ul>
+      <ol id="sources-list"></ol>
     </div>
 
     <noscript>
@@ -115,7 +115,7 @@ const years = [...VALID_YEARS];
     </noscript>
 
     <script>
-      import { billDelta, VALID_YEARS } from "../lib/bill_delta";
+      import { billDelta, COST_ALLOCATION, PJM_LDA_RATES, VALID_YEARS } from "../lib/bill_delta";
 
       const zipInput = document.getElementById("zip") as HTMLInputElement;
       const yearInput = document.getElementById("year") as HTMLSelectElement;
@@ -123,7 +123,7 @@ const years = [...VALID_YEARS];
       const sourcesBox = document.getElementById("sources") as HTMLDivElement;
       const sourcesList = document.getElementById(
         "sources-list"
-      ) as HTMLUListElement;
+      ) as HTMLOListElement;
 
       function fmt(n: number): string {
         return n.toLocaleString("en-US", {
@@ -162,18 +162,40 @@ const years = [...VALID_YEARS];
             "outside v0.2 coverage (PJM DOM and ComEd zones supported).";
           return;
         }
-        out.textContent =
-          `projected ${r.year} bill-delta: ${fmt(r.delta_usd)} per year ` +
-          `(against a ${fmt(r.baseline_usd)} baseline).`;
-        for (const url of r.sources) {
+        const rate = PJM_LDA_RATES[r.lda][r.year];
+        const cost = COST_ALLOCATION[r.lda];
+        const priceLabel = rate.price_basis === "cleared" ? "Cleared auction price" : "Assumed capacity price";
+        const sources = [
+          [priceLabel, rate.source_url, rate.retrieved_iso],
+          ["Baseline auction price", rate.baseline_source_url, rate.retrieved_iso],
+          ["Household peak-load assumption", cost.household_plc_source_url, cost.retrieved_iso],
+          ["Data-center allocation assumption", cost.data_center_load_share_source_url, cost.retrieved_iso],
+          ["Baseline household bill", cost.source_url, cost.retrieved_iso],
+        ];
+        const cite = (number: number) => {
+          const link = document.createElement("a");
+          link.href = `#source-${number}`;
+          link.textContent = `[${number}]`;
+          return link;
+        };
+        out.replaceChildren(
+          `Estimated data-center share: ${fmt(r.delta_usd)}/year`, cite(1), cite(2), cite(3), cite(4),
+          ` on a ${fmt(r.baseline_usd)} baseline bill`, cite(5), ".\n",
+          `${priceLabel}, ${rate.delivery_year}: ${fmt(rate.capacity_price_usd_per_mw_day)}/MW-day`,
+          cite(1), ` versus ${fmt(rate.baseline_price_usd_per_mw_day)}/MW-day in 2024/25`, cite(2), ".\n",
+          `Estimated household capacity-charge increase: ${fmt(r.household_capacity_change_usd)}/year`,
+          cite(1), cite(2), cite(3), `. Assumed data-center share: ${cost.data_center_load_share * 100}%`,
+          cite(4), "."
+        );
+        sources.forEach(([label, url, date], index) => {
           const li = document.createElement("li");
+          li.id = `source-${index + 1}`;
           const a = document.createElement("a");
           a.href = url;
-          a.textContent = url;
-          a.rel = "noopener";
-          li.appendChild(a);
+          a.textContent = label;
+          li.append(a, ` · retrieved ${date}`);
           sourcesList.appendChild(li);
-        }
+        });
         sourcesBox.hidden = false;
       }
 

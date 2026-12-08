@@ -27,14 +27,14 @@ not depend on how the model combines them:
                      ($175.00 floor to the highest posted cap, $337.83).
                      (DEC-003.)
 
-Python stdlib only; needs `npm install` first so node_modules/.bin/tsx
-exists. exits 0 on pass, 1 on a bound violation, 2 on a data shape or
+Python stdlib only; needs Node.js and the local tsx dependency from `npm install`. exits 0 on pass, 1 on a bound violation, 2 on a data shape or
 tooling error.
 """
 
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -77,15 +77,12 @@ PRICE_MIN, PRICE_MAX = 175.00, 337.83
 
 
 def load_model_rows() -> dict:
-    tsx = ROOT / "node_modules" / ".bin" / "tsx"
-    if not tsx.exists():
-        print(
-            f"ERROR: {tsx} not found; run `npm install` first.",
-            file=sys.stderr,
-        )
+    node = shutil.which("node")
+    if node is None or not (ROOT / "node_modules" / "tsx").is_dir():
+        print("ERROR: install Node.js and run `npm install` first.", file=sys.stderr)
         sys.exit(2)
     proc = subprocess.run(
-        [str(tsx), str(MODEL_ROWS)],
+        [node, "--import", "tsx", str(MODEL_ROWS)],
         cwd=ROOT,
         capture_output=True,
         text=True,

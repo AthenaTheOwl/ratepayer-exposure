@@ -12,6 +12,11 @@ price. It is now $31.57, on an assumed price
 ([DEC-003](decisions/DEC-003-cleared-bra-prices.md)). Every digit of the current
 number carries a source URL or a tagged assumption.
 
+The calculator shows the full household capacity-charge increase next to the
+share attributed to data centers. Each input links to its source. The selected
+delivery year shows whether its capacity price cleared at auction or comes
+from a scenario assumption.
+
 ## What it does
 
 Data centers don't pay the capacity bill alone. The cost of keeping enough
@@ -72,7 +77,7 @@ are out of scope (see `AGENTS.md`).
 npm install
 npm run dev          # local dev server
 npm run build        # static build to dist/
-npm test             # vitest: 20 reference, unit, input and integrity cases
+npm test             # vitest reference, unit, input and integrity checks
 npm run check:bounds # python sanity bounds on the shipped model
 npm run check:stale-data  # warn on any last_verified older than 90 days
 ```

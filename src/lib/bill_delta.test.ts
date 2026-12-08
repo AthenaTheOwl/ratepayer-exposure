@@ -320,3 +320,11 @@ describe("capacity price inputs (DEC-003)", () => {
     }
   });
 });
+
+it("separates the full capacity-charge increase from the attributed share", () => {
+  const result = billDelta({ zip: "23219", year: 2028 });
+  expect(result.kind).toEqual("ok");
+  if (result.kind !== "ok") return;
+  expect(result.household_capacity_change_usd).toBe(302.59);
+  expect(result.delta_usd).toBe(30.26);
+});

@@ -31,9 +31,10 @@ export type BillDeltaInput = {
 export type BillDeltaOk = {
   kind: "ok";
   zip_prefix: string;
-  lda: string;
+  lda: LdaCode;
   year: BillDeltaYear;
   delta_usd: number;
+  household_capacity_change_usd: number;
   baseline_usd: number;
   sources: string[];
 };
@@ -278,11 +279,11 @@ export function billDelta(input: BillDeltaInput): BillDeltaResult {
 
   // USD/MW-day x day/yr x MW x share = USD/yr. annual kWh only feeds
   // the PLC derivation documented in DEC-002.
-  const delta_usd =
+  const capacity_change_usd =
     rate.capacity_price_delta_usd_per_mw_day *
     365 *
-    cost.household_plc_mw *
-    cost.data_center_load_share;
+    cost.household_plc_mw;
+  const delta_usd = capacity_change_usd * cost.data_center_load_share;
 
   return {
     kind: "ok",
@@ -290,6 +291,7 @@ export function billDelta(input: BillDeltaInput): BillDeltaResult {
     lda,
     year: input.year,
     delta_usd: Math.round(delta_usd * 100) / 100,
+    household_capacity_change_usd: Math.round(capacity_change_usd * 100) / 100,
     baseline_usd: cost.baseline_usd_per_year,
     sources: [
       rate.source_url,
