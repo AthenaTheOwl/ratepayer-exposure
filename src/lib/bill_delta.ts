@@ -78,13 +78,16 @@ export type LdaRateRecord = {
 };
 
 export type CostAllocationRecord = {
+  residential_customers: number;
   data_center_load_share: number;
   data_center_load_share_source_url: string;
   household_plc_mw: number;
   household_plc_source_url: string;
   typical_residential_kwh_per_year: number;
   baseline_usd_per_year: number;
-  // source for typical_residential_kwh_per_year and baseline_usd_per_year.
+  consumption_source_url: string;
+  customer_count_source_url: string;
+  // State residential revenue used for the annual bill proxy.
   source_url: string;
   retrieved_iso: string;
   last_verified: string;
@@ -186,10 +189,25 @@ export const PJM_LDA_RATES: Record<LdaCode, Record<BillDeltaYear, LdaRateRecord>
   COMED: schedule(),
 };
 
-const EIA_TABLE_5A =
-  "https://www.eia.gov/electricity/sales_revenue_price/pdf/table_5A.pdf";
-const IMM_2026_27_BRA_PART_A =
-  "https://www.monitoringanalytics.com/reports/Reports/2025/IMM_Analysis_of_the_20262027_RPM_Base_Residual_Auction_Part_A_20251001.pdf";
+const EIA_ANNUAL = "https://www.eia.gov/electricity/annual/table.php?t=epa_02_";
+
+// Electric Power Annual 2025, tables 2.8, 2.9 and 2.11. Sales and revenue
+// are published in millions. Round the annual bill to whole dollars and
+// the assumed peak contribution to the same 0.1 kW used by DEC-002.
+function residentialInputs(salesMillionKwh: number, revenueMillionUsd: number, customers: number) {
+  const annualKwh = salesMillionKwh * 1_000_000 / customers;
+  return {
+    residential_customers: customers,
+    typical_residential_kwh_per_year: Math.round(annualKwh),
+    baseline_usd_per_year: Math.round(revenueMillionUsd * 1_000_000 / customers),
+    household_plc_mw: Math.round((annualKwh / 8760 / 0.5) * 10) / 10_000,
+    consumption_source_url: EIA_ANNUAL + "08.html",
+    source_url: EIA_ANNUAL + "09.html",
+    customer_count_source_url: EIA_ANNUAL + "11.html",
+  };
+}
+const IMM_2028_29_BRA_PART_A =
+  "https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20282029_RPM_Base_Residual_Auction_Part_A_20261030.pdf";
 const DEC_002 =
   "https://github.com/AthenaTheOwl/ratepayer-exposure/blob/main/decisions/DEC-002-capacity-obligation.md";
 
@@ -202,41 +220,25 @@ const DEC_002 =
 //                             Dominion or ComEd residential PLC was found.
 //   data_center_load_share -- share of the capacity-price delta attributed
 //                             to data-center load. assumption; the PJM
-//                             market monitor attributes 45.1% of 2026/27
-//                             BRA revenues to data-center load, so these
-//                             values sit well below the published figure.
-//   typical_residential_kwh_per_year, baseline_usd_per_year -- EIA
-//                             Table 5A (2024 data), monthly figure x 12.
+//                             market monitor's 2028/29 sensitivity describes
+//                             the entire auction, not household incidence.
+// Statewide residential averages are proxies for a household in each zone.
 export const COST_ALLOCATION: Record<LdaCode, CostAllocationRecord> = {
   DOM: {
+    ...residentialInputs(47_173, 7_209, 3_684_498),
     data_center_load_share: 0.10,
-    data_center_load_share_source_url: IMM_2026_27_BRA_PART_A,
-    // 12,384 kWh / 8,760 h / 0.5 = 2.83 kW, rounded to 2.8 kW.
-    household_plc_mw: 0.0028,
+    data_center_load_share_source_url: IMM_2028_29_BRA_PART_A,
     household_plc_source_url: DEC_002,
-    // Virginia: 1,032 kWh/month x 12.
-    typical_residential_kwh_per_year: 12384,
-    // Virginia: $148.77/month x 12.
-    baseline_usd_per_year: 1785.24,
-    source_url: EIA_TABLE_5A,
-    retrieved_iso: "2026-10-19",
-    last_verified: "2026-10-19",
+    retrieved_iso: "2026-12-08",
+    last_verified: "2026-12-08",
   },
   COMED: {
+    ...residentialInputs(46_626, 8_238, 5_423_184),
     data_center_load_share: 0.12,
-    data_center_load_share_source_url: IMM_2026_27_BRA_PART_A,
-    // 8,316 kWh / 8,760 h / 0.5 = 1.90 kW, rounded to 1.9 kW. ComEd's
-    // published ~$10.60/month residential increase from the 2025/26
-    // auction implies ~1.45 kW, so this value runs high (upper-bound).
-    household_plc_mw: 0.0019,
+    data_center_load_share_source_url: IMM_2028_29_BRA_PART_A,
     household_plc_source_url: DEC_002,
-    // Illinois: 693 kWh/month x 12.
-    typical_residential_kwh_per_year: 8316,
-    // Illinois: $109.99/month x 12.
-    baseline_usd_per_year: 1319.88,
-    source_url: EIA_TABLE_5A,
-    retrieved_iso: "2026-10-19",
-    last_verified: "2026-10-19",
+    retrieved_iso: "2026-12-08",
+    last_verified: "2026-12-08",
   },
 };
 
@@ -299,6 +301,8 @@ export function billDelta(input: BillDeltaInput): BillDeltaResult {
       cost.household_plc_source_url,
       cost.data_center_load_share_source_url,
       cost.source_url,
+      cost.consumption_source_url,
+      cost.customer_count_source_url,
     ],
   };
 }

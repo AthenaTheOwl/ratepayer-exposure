@@ -38,8 +38,8 @@ describe("billDelta — reference cases", () => {
     expect(r.zip_prefix).toBe("232");
     expect(r.year).toBe(2026);
     expect(r.delta_usd).toBeCloseTo(expectedDelta(2026), 2);
-    expect(r.delta_usd).toBeCloseTo(30.69, 2);
-    expect(r.baseline_usd).toBe(1785.24);
+    expect(r.delta_usd).toBeCloseTo(31.78, 2);
+    expect(r.baseline_usd).toBe(1957);
     expect(r.sources.length).toBeGreaterThanOrEqual(2);
     // sanity: a "low" reference must stay well under the 2x bound.
     expect(r.delta_usd / r.baseline_usd).toBeLessThan(0.5);
@@ -50,7 +50,7 @@ describe("billDelta — reference cases", () => {
     expect(r.kind).toBe("ok");
     if (r.kind !== "ok") return;
     expect(r.delta_usd).toBeCloseTo(expectedDelta(2028), 2);
-    expect(r.delta_usd).toBeCloseTo(30.26, 2);
+    expect(r.delta_usd).toBeCloseTo(31.34, 2);
     expect(r.delta_usd / r.baseline_usd).toBeLessThan(1.0);
   });
 
@@ -59,7 +59,7 @@ describe("billDelta — reference cases", () => {
     expect(r.kind).toBe("ok");
     if (r.kind !== "ok") return;
     expect(r.delta_usd).toBeCloseTo(expectedDelta(2030), 2);
-    expect(r.delta_usd).toBeCloseTo(31.57, 2);
+    expect(r.delta_usd).toBeCloseTo(32.70, 2);
     // even at the upper bound the sanity gate must pass.
     expect(r.delta_usd / r.baseline_usd).toBeLessThanOrEqual(2.0);
   });
@@ -87,8 +87,8 @@ describe("billDelta — COMED reference cases", () => {
     expect(r.lda).toBe("COMED");
     expect(r.zip_prefix).toBe("606");
     expect(r.delta_usd).toBeCloseTo(expectedComedDelta(2026), 2);
-    expect(r.delta_usd).toBeCloseTo(24.99, 2);
-    expect(r.baseline_usd).toBe(1319.88);
+    expect(r.delta_usd).toBeCloseTo(26.30, 2);
+    expect(r.baseline_usd).toBe(1519);
     expect(r.sources.length).toBeGreaterThanOrEqual(2);
     expect(r.delta_usd / r.baseline_usd).toBeLessThan(0.5);
   });
@@ -98,7 +98,7 @@ describe("billDelta — COMED reference cases", () => {
     expect(r.kind).toBe("ok");
     if (r.kind !== "ok") return;
     expect(r.delta_usd).toBeCloseTo(expectedComedDelta(2030), 2);
-    expect(r.delta_usd).toBeCloseTo(25.71, 2);
+    expect(r.delta_usd).toBeCloseTo(27.06, 2);
     expect(r.delta_usd / r.baseline_usd).toBeLessThanOrEqual(2.0);
   });
 });
@@ -325,6 +325,6 @@ it("separates the full capacity-charge increase from the attributed share", () =
   const result = billDelta({ zip: "23219", year: 2028 });
   expect(result.kind).toEqual("ok");
   if (result.kind !== "ok") return;
-  expect(result.household_capacity_change_usd).toBe(302.59);
-  expect(result.delta_usd).toBe(30.26);
+  expect(result.household_capacity_change_usd).toBe(313.40);
+  expect(result.delta_usd).toBe(31.34);
 });

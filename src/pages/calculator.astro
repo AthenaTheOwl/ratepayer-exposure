@@ -170,7 +170,9 @@ const years = [...VALID_YEARS];
           ["Baseline auction price", rate.baseline_source_url, rate.retrieved_iso],
           ["Household peak-load assumption", cost.household_plc_source_url, cost.retrieved_iso],
           ["Data-center allocation assumption", cost.data_center_load_share_source_url, cost.retrieved_iso],
-          ["Baseline household bill", cost.source_url, cost.retrieved_iso],
+          ["2025 state residential revenue (EIA 2.9)", cost.source_url, cost.retrieved_iso],
+          ["2025 state residential sales (EIA 2.8)", cost.consumption_source_url, cost.retrieved_iso],
+          ["2025 state residential customer count (EIA 2.11)", cost.customer_count_source_url, cost.retrieved_iso],
         ];
         const cite = (number: number) => {
           const link = document.createElement("a");
@@ -180,11 +182,11 @@ const years = [...VALID_YEARS];
         };
         out.replaceChildren(
           `Estimated data-center share: ${fmt(r.delta_usd)}/year`, cite(1), cite(2), cite(3), cite(4),
-          ` on a ${fmt(r.baseline_usd)} baseline bill`, cite(5), ".\n",
+          ` on an estimated ${fmt(r.baseline_usd)} statewide annual baseline bill`, cite(5), cite(7), ".\n",
           `${priceLabel}, ${rate.delivery_year}: ${fmt(rate.capacity_price_usd_per_mw_day)}/MW-day`,
           cite(1), ` versus ${fmt(rate.baseline_price_usd_per_mw_day)}/MW-day in 2024/25`, cite(2), ".\n",
           `Estimated household capacity-charge increase: ${fmt(r.household_capacity_change_usd)}/year`,
-          cite(1), cite(2), cite(3), `. Assumed data-center share: ${cost.data_center_load_share * 100}%`,
+          cite(1), cite(2), cite(3), cite(6), cite(7), `. Assumed data-center share: ${cost.data_center_load_share * 100}%`,
           cite(4), "."
         );
         sources.forEach(([label, url, date], index) => {

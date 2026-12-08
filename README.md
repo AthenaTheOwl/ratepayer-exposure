@@ -1,14 +1,14 @@
 # ratepayer-exposure
 
 Type a Richmond ZIP into the calculator and ask it about 2028, the latest delivery
-year PJM has auctioned. It says $30.26 a year: the data-center share of a $302.59
-rise in that household's capacity charge, on a bill that today runs about $1,785.
-Chicago gets $24.64 of $205.33. Early in October 2026 the Richmond figure for 2030
+year PJM has auctioned. It says $31.34 a year: the data-center share of a $313.40
+rise in that household's capacity charge, on a bill that today runs about $1,957.
+Chicago gets $25.94 of $216.14. Early in October 2026 the Richmond figure for 2030
 was $2,248, more than the whole bill, because the formula multiplied a capacity
 price by kilowatt-hours ([DEC-002](decisions/DEC-002-capacity-obligation.md)).
 After that fix it was $11.24, still too low: the price inputs were $15-$110/MW-day
 placeholders, and three auctions had already cleared about $300 above the 2024/25
-price. It is now $31.57, on an assumed price
+price. It is now $32.70, on an assumed price
 ([DEC-003](decisions/DEC-003-cleared-bra-prices.md)). Every digit of the current
 number carries a source URL or a tagged assumption.
 
@@ -34,11 +34,13 @@ price of $28.92/MW-day:
 
 | year | delivery year | price ($/MW-day) | basis | Richmond | Chicago |
 |---|---|---|---|---|---|
-| 2026 | 2026/27 | $329.17 | cleared | $30.69 | $24.99 |
-| 2027 | 2027/28 | $333.44 | cleared | $31.12 | $25.34 |
-| 2028 | 2028/29 | $325.00 | cleared | $30.26 | $24.64 |
-| 2029 | 2029/30 | $337.83 | assumption: posted cap | $31.57 | $25.71 |
-| 2030 | 2030/31 | $337.83 | assumption: cap carried forward | $31.57 | $25.71 |
+| 2026 | 2026/27 | $329.17 | cleared | $31.78 | $26.30 |
+| 2027 | 2027/28 | $333.44 | cleared | $32.23 | $26.68 |
+| 2028 | 2028/29 | $325.00 | cleared | $31.34 | $25.94 |
+| 2029 | 2029/30 | $337.83 | assumption: posted cap | $32.70 | $27.06 |
+| 2030 | 2030/31 | $337.83 | assumption: cap carried forward | $32.70 | $27.06 |
+
+Household inputs use EIA's October 21, 2026 Electric Power Annual. For Virginia, 47,173 million residential kWh and $7,209 million in residential revenue across 3,684,498 customers give about 12,803 kWh and $1,957 per customer. Illinois averages 8,598 kWh and $1,519. These are statewide proxies. The half-load-factor calculation and data-center allocation shares are still assumptions. [Residential sales](https://www.eia.gov/electricity/annual/table.php?t=epa_02_08.html) · [Revenue](https://www.eia.gov/electricity/annual/table.php?t=epa_02_09.html) · [Customers](https://www.eia.gov/electricity/annual/table.php?t=epa_02_11.html)
 
 All three cleared auctions hit the price cap in every zone, so DOM and ComEd carry
 the same price. The PJM reports behind each row are linked from the methodology

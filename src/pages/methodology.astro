@@ -51,9 +51,7 @@ function assumptionsFor(lda: LdaCode): Assumption[] {
       value: c.data_center_load_share.toString(),
       tag: "conservative",
       basis:
-        "assumption, not a published figure. the PJM market monitor " +
-        "attributes $7.27B of $16.12B (45.1%) of 2026/27 BRA revenues " +
-        "to data-center load; this share sits well below that.",
+        "Assumed zone allocation. In its 2028/29 counterfactual, the market monitor removed existing and forecast data-center load and found 38.2% lower PJM-wide auction revenue. A market-wide difference cannot determine the share of a household's capacity charge.",
       source_url: c.data_center_load_share_source_url,
       last_verified: c.last_verified,
     },
@@ -61,15 +59,23 @@ function assumptionsFor(lda: LdaCode): Assumption[] {
       name: `typical_residential_kwh_per_year (${lda})`,
       value: kwh.toLocaleString("en-US") + " kWh",
       tag: "median",
-      basis: "EIA Table 5A, 2024: average monthly consumption × 12.",
-      source_url: c.source_url,
+      basis: "2025 state residential sales (EIA 2.8) divided by residential customer count (2.11), rounded to whole kWh.",
+      source_url: c.consumption_source_url,
+      last_verified: c.last_verified,
+    },
+    {
+      name: `state residential customers (${lda})`,
+      value: c.residential_customers.toLocaleString("en-US"),
+      tag: "median",
+      basis: "EIA 2.11, 2025 residential column. Both state averages use this denominator.",
+      source_url: c.customer_count_source_url,
       last_verified: c.last_verified,
     },
     {
       name: `baseline_usd_per_year (${lda})`,
       value: "$" + c.baseline_usd_per_year.toFixed(2),
       tag: "median",
-      basis: "EIA Table 5A, 2024: average monthly bill × 12.",
+      basis: "2025 state residential revenue (EIA 2.9) divided by residential customer count (2.11), rounded to whole dollars.",
       source_url: c.source_url,
       last_verified: c.last_verified,
     },
