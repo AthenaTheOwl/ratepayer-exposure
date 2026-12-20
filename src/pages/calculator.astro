@@ -101,6 +101,15 @@ const years = [...VALID_YEARS];
       enter a ZIP and pick a year.
     </output>
 
+    <section id="sensitivity" hidden>
+      <h2>How much depends on the attribution?</h2>
+      <p>Keep the household and the capacity price fixed. Change the share of the capacity-charge increase attributed to data centers.</p>
+      <label for="share">Your assumed share (%)</label>
+      <input type="range" id="share" min="0" max="100" step="1" />
+      <button type="button" id="reset-share">Use the zone default</button>
+      <output id="scenario-result" for="share" aria-live="polite"></output>
+    </section>
+
     <div class="sources" id="sources" hidden>
       <strong>sources for this result:</strong>
       <ol id="sources-list"></ol>
@@ -115,11 +124,15 @@ const years = [...VALID_YEARS];
     </noscript>
 
     <script>
-      import { billDelta, COST_ALLOCATION, PJM_LDA_RATES, VALID_YEARS } from "../lib/bill_delta";
+      import { annualAttribution, billDelta, COST_ALLOCATION, PJM_LDA_RATES, VALID_YEARS } from "../lib/bill_delta";
 
       const zipInput = document.getElementById("zip") as HTMLInputElement;
       const yearInput = document.getElementById("year") as HTMLSelectElement;
       const out = document.getElementById("result") as HTMLOutputElement;
+      const sensitivity = document.getElementById("sensitivity")!;
+      const shareInput = document.getElementById("share") as HTMLInputElement;
+      const scenarioResult = document.getElementById("scenario-result")!;
+      let shareZone = "";
       const sourcesBox = document.getElementById("sources") as HTMLDivElement;
       const sourcesList = document.getElementById(
         "sources-list"
@@ -137,6 +150,7 @@ const years = [...VALID_YEARS];
       function render() {
         const zip = zipInput.value.trim();
         if (zip === "") {
+          sensitivity.hidden = true;
           out.textContent = "enter a ZIP and pick a year.";
           sourcesBox.hidden = true;
           return;
@@ -151,6 +165,7 @@ const years = [...VALID_YEARS];
         sourcesList.innerHTML = "";
 
         if (r.kind === "input_error") {
+          sensitivity.hidden = true;
           out.textContent =
             r.reason === "bad_zip"
               ? "ZIP must be 5 digits."
@@ -158,12 +173,17 @@ const years = [...VALID_YEARS];
           return;
         }
         if (r.kind === "out_of_coverage") {
+          sensitivity.hidden = true;
           out.textContent =
             "outside v0.2 coverage (PJM DOM and ComEd zones supported).";
           return;
         }
         const rate = PJM_LDA_RATES[r.lda][r.year];
         const cost = COST_ALLOCATION[r.lda];
+        if (shareZone !== r.lda) {
+          shareInput.value = String(Math.round(cost.data_center_load_share * 100));
+          shareZone = r.lda;
+        }
         const priceLabel = rate.price_basis === "cleared" ? "Cleared auction price" : "Assumed capacity price";
         const sources = [
           [priceLabel, rate.source_url, rate.retrieved_iso],
@@ -198,11 +218,34 @@ const years = [...VALID_YEARS];
           li.append(a, ` · retrieved ${date}`);
           sourcesList.appendChild(li);
         });
+        const assumption = document.createElement("li");
+        assumption.id = "source-8";
+        const control = document.createElement("a");
+        control.href = "#share";
+        control.textContent = "Your attribution share";
+        assumption.append(control, " · hypothetical input for this comparison.");
+        sourcesList.appendChild(assumption);
+        const share = Number(shareInput.value);
+        const estimate = annualAttribution(r.lda, r.year, share / 100);
+        const difference = Math.round((estimate - r.delta_usd) * 100) / 100;
+        const comparison = difference === 0 ? "matches the default estimate" :
+          `is ${fmt(Math.abs(difference))} ${difference > 0 ? "above" : "below"} the default estimate`;
+        scenarioResult.replaceChildren(
+          `At ${share}%`, cite(8), `, your estimate of ${fmt(estimate)}/year ${comparison}`,
+          cite(1), cite(2), cite(3), cite(4), cite(6), cite(7), cite(8), "."
+        );
+        sensitivity.hidden = false;
         sourcesBox.hidden = false;
       }
 
       zipInput.addEventListener("input", render);
       yearInput.addEventListener("change", render);
+      shareInput.addEventListener("input", render);
+      document.getElementById("reset-share")!.addEventListener("click", () => {
+        shareZone = "";
+        render();
+        shareInput.focus();
+      });
 
       // honor ?zip=...&year=... so a stranger can deep-link a result.
       const params = new URLSearchParams(window.location.search);

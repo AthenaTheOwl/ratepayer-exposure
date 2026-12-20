@@ -1,5 +1,7 @@
 # ratepayer-exposure
 
+In the calculator, enter a covered ZIP and choose a delivery year. Move **Your assumed share** to test how much of the household capacity-charge increase to attribute to data centers. In Richmond for 2028, changing the share from 10% to 20% moves the annual estimate from $31.34 to $62.68. Each result links back to its price and household inputs. Moving the slider changes only your assumption.
+
 Type a Richmond ZIP into the calculator and ask it about 2028, the latest delivery
 year PJM has auctioned. It says $31.34 a year: the data-center share of a $313.40
 rise in that household's capacity charge, on a bill that today runs about $1,957.

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  annualAttribution,
   billDelta,
   lookupLda,
   BASELINE_PRICE_USD_PER_MW_DAY,
@@ -327,4 +328,13 @@ it("separates the full capacity-charge increase from the attributed share", () =
   if (result.kind !== "ok") return;
   expect(result.household_capacity_change_usd).toBe(313.40);
   expect(result.delta_usd).toBe(31.34);
+});
+
+it("varies only the attributed share of the same household's capacity charge", () => {
+  expect(annualAttribution("DOM", 2028, 0)).toBe(0);
+  expect(annualAttribution("DOM", 2028, 0.2)).toBe(62.68);
+  expect(annualAttribution("DOM", 2028, 1)).toBe(313.40);
+  for (const share of [-0.01, 1.01, NaN]) {
+    expect(() => annualAttribution("DOM", 2028, share)).toThrow(RangeError);
+  }
 });

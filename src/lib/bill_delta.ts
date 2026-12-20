@@ -261,6 +261,15 @@ export function lookupLda(zip: string): { prefix: string; lda: string } | null {
   return { prefix, lda };
 }
 
+export function annualAttribution(lda: LdaCode, year: BillDeltaYear, share: number): number {
+  if (!Number.isFinite(share) || share < 0 || share > 1) {
+    throw new RangeError("Attribution share must be between zero and one.");
+  }
+  const dailyPriceChange = PJM_LDA_RATES[lda][year].capacity_price_delta_usd_per_mw_day;
+  const capacityChange = dailyPriceChange * 365 * COST_ALLOCATION[lda].household_plc_mw;
+  return Math.round(capacityChange * share * 100) / 100;
+}
+
 export function billDelta(input: BillDeltaInput): BillDeltaResult {
   if (!isValidZip(input.zip)) {
     return { kind: "input_error", reason: "bad_zip" };
@@ -281,19 +290,13 @@ export function billDelta(input: BillDeltaInput): BillDeltaResult {
 
   // USD/MW-day x day/yr x MW x share = USD/yr. annual kWh only feeds
   // the PLC derivation documented in DEC-002.
-  const capacity_change_usd =
-    rate.capacity_price_delta_usd_per_mw_day *
-    365 *
-    cost.household_plc_mw;
-  const delta_usd = capacity_change_usd * cost.data_center_load_share;
-
   return {
     kind: "ok",
     zip_prefix: match.prefix,
     lda,
     year: input.year,
-    delta_usd: Math.round(delta_usd * 100) / 100,
-    household_capacity_change_usd: Math.round(capacity_change_usd * 100) / 100,
+    delta_usd: annualAttribution(lda, input.year, cost.data_center_load_share),
+    household_capacity_change_usd: annualAttribution(lda, input.year, 1),
     baseline_usd: cost.baseline_usd_per_year,
     sources: [
       rate.source_url,
