@@ -1,4 +1,4 @@
-# DEC-002 — capacity obligation replaces the kWh conversion
+# DEC-002: capacity obligation replaces the kWh conversion
 
 Status: accepted 2026-10-19. Supersedes the DEC-001 formula, the
 `residential_allocation_share` calibration, and the DEC-001 tags and
@@ -149,4 +149,4 @@ Baselines: DOM $1,800 to $1,785.24; COMED $1,140 to $1,319.88.
 | date | change |
 |---|---|
 | 2026-10-20 | Price open item resolved by DEC-003. The before / after table above shows DEC-002's figures at the old price rows. |
-| 2026-10-19 | DEC-002 — capacity-obligation formula; `residential_allocation_share` removed; `household_plc_mw` added; share re-tagged `conservative`; EIA inputs re-cited to the 2024 table; bounds check runs the shipped model. |
+| 2026-10-19 | DEC-002: capacity-obligation formula; `residential_allocation_share` removed; `household_plc_mw` added; share re-tagged `conservative`; EIA inputs re-cited to the 2024 table; bounds check runs the shipped model. |

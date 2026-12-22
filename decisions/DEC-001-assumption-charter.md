@@ -1,4 +1,4 @@
-# DEC-001 — assumption charter
+# DEC-001: assumption charter
 
 Status: accepted for v0.1 (PJM DOM zone only).
 
@@ -15,12 +15,12 @@ the calculator's bias cannot be quietly swapped from "conservative" to
 
 ## tag definitions
 
-- **conservative** — biases the computed delta toward a smaller number.
+- **conservative**: biases the computed delta toward a smaller number.
   A reader who only trusts conservative tags is reading the floor of
   the model's estimate.
-- **median** — uses the central value of published estimates. Neither
+- **median**: uses the central value of published estimates. Neither
   the floor nor the ceiling.
-- **upper-bound** — biases the computed delta toward a larger number. A
+- **upper-bound**: biases the computed delta toward a larger number. A
   reader who only trusts upper-bound tags is reading the ceiling of
   the model's estimate.
 
@@ -73,7 +73,7 @@ tagged row.
   upward); the omission is acceptable in v0.1 because the sanity-bound
   gate caps the ratio at 2.0 of baseline.
 - The formula uses a single annual capacity-cost figure rather than a
-  monthly bill-by-bill walk. Tagged `median` — neither systematically
+  monthly bill-by-bill walk. Tagged `median`: neither systematically
   high nor low; eliminates seasonal noise.
 
 ## sanity bound
@@ -91,4 +91,4 @@ fails on violation; the failure is not silenced.
 
 | date | change |
 |---|---|
-| 2026-06-20 | v0.1 — initial charter for DOM zone, four parameters, three structural assumptions. |
+| 2026-06-20 | v0.1: initial charter for DOM zone, four parameters, three structural assumptions. |

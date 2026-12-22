@@ -1,4 +1,4 @@
-# Acceptance — 0001 Foundation
+# Acceptance: 0001 Foundation
 
 ## What v0 done means
 
@@ -28,10 +28,10 @@ Expected: zero exit codes; build artifacts under `dist/`.
 
 ## Gates to pass
 
-- `check:voice` — no banned terms.
-- `check:citations` — every numeric output cites a source.
-- `check:bounds` — no delta exceeds 200% of baseline.
-- `check:a11y` — zero serious-or-higher violations.
+- `check:voice`: no banned terms.
+- `check:citations`: every numeric output cites a source.
+- `check:bounds`: no delta exceeds 200% of baseline.
+- `check:a11y`: zero serious-or-higher violations.
 
 ## Out of scope for acceptance
 

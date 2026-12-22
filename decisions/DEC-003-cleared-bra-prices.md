@@ -1,4 +1,4 @@
-# DEC-003 — capacity prices from cleared Base Residual Auctions
+# DEC-003: capacity prices from cleared Base Residual Auctions
 
 Status: accepted 2026-10-20. Supersedes the DEC-001 `PJM_LDA_RATES`
 rows (values, tag and source) and closes the first open item in
@@ -136,4 +136,4 @@ the 2028/2029 cap ($325.00) is below the 2027/2028 cap ($333.44).
 
 | date | change |
 |---|---|
-| 2026-10-20 | DEC-003 — price rows replaced with cleared 2026/27-2028/29 BRA prices and tagged 2029/2030 assumptions; year mapped to delivery year; baseline and price stored per row with sources. |
+| 2026-10-20 | DEC-003: price rows replaced with cleared 2026/27-2028/29 BRA prices and tagged 2029/2030 assumptions; year mapped to delivery year; baseline and price stored per row with sources. |
