@@ -1,6 +1,6 @@
-# Tasks — 0001 Foundation
+# Tasks: 0001 Foundation
 
-## PR 1 — Scaffold + assumption charter
+## PR 1: Scaffold + assumption charter
 
 - [ ] Add `package.json` with Astro + TypeScript + axe-core
 - [ ] Add `astro.config.mjs`
@@ -12,7 +12,7 @@
 - [ ] Add a placeholder page so `astro build` succeeds
 - [ ] Confirm `npm install && npm run build && npm run check:voice` passes
 
-## PR 2 — Data files + bill_delta library
+## PR 2: Data files + bill_delta library
 
 - [ ] Add `src/data/pjm_lda_rates.json` for one zone (DOM) populated
   from a publicly cited source
@@ -22,7 +22,7 @@
 - [ ] Add vitest cases covering three reference scenarios
 - [ ] Add `eval/sanity_bounds.py` and wire to `npm run check:bounds`
 
-## PR 3 — Calculator + methodology page
+## PR 3: Calculator + methodology page
 
 - [ ] Implement `src/pages/calculator.astro` with client-side
   computation

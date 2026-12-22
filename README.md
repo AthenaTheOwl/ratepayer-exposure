@@ -48,7 +48,7 @@ All three cleared auctions hit the price cap in every zone, so DOM and ComEd car
 the same price. The PJM reports behind each row are linked from the methodology
 page and DEC-003.
 
-The whole computation runs client-side. No ZIP code is sent anywhere or logged —
+The whole computation runs client-side. No ZIP code is sent anywhere or logged, because
 the model and its data are inlined in `src/lib/bill_delta.ts`, so the page does the
 arithmetic in front of you with no fetch.
 
@@ -70,7 +70,7 @@ v0.2 covers two PJM LDA zones, each keyed by one ZIP-3 prefix:
 | `DOM` | Dominion Energy Virginia | `232xx` | `23219` (Richmond, VA) |
 | `COMED` | Commonwealth Edison | `606xx` | `60601` (Chicago, IL) |
 
-Every other ZIP returns the literal sentinel "outside v0.2 coverage" — it would
+Every other ZIP returns the literal sentinel "outside v0.2 coverage". It would
 rather say nothing than guess. Widening each zone's ZIP footprint lands in spec
 0004; more PJM zones in spec 0005. ISOs beyond PJM and commercial / industrial bills
 are out of scope (see `AGENTS.md`).
@@ -109,11 +109,11 @@ Deploy steps:
 This sits at the household end of the same buildout the other repos measure
 upstream:
 
-- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha) — the
+- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha): the
   capacity-price curves upstream of the per-MW-day deltas this calculator
   multiplies through. The deltas themselves are read from PJM's auction reports
   (DEC-003), not imported from that repo.
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — the site data
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): the site data
   underneath the load growth that drives those curves.
 
 The chain ends here: a number on one person's power bill. Nothing is downstream of

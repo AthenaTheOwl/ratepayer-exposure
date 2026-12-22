@@ -1,4 +1,4 @@
-# Requirements — 0002 Design (v0.1)
+# Requirements: 0002 Design (v0.1)
 
 Scope narrowing of `specs/0001-foundation/requirements.md` to what the
 v0.1 implementation phase can ship. The v0.1 product is: an Astro page
@@ -56,9 +56,9 @@ them.
 
 ## Deferred to spec 0003+
 
-- R-RPE-003 (every-number-cited) — automated gate ships in 0003.
-- R-RPE-008 (`check:voice`) — banned-terms lint ships in 0003.
-- R-RPE-009 (`check:citations`) — build-time HTML scan ships in 0003.
-- R-RPE-010 (`check:a11y`) — axe-core gate ships in 0003.
+- R-RPE-003 (every-number-cited): automated gate ships in 0003.
+- R-RPE-008 (`check:voice`): banned-terms lint ships in 0003.
+- R-RPE-009 (`check:citations`): build-time HTML scan ships in 0003.
+- R-RPE-010 (`check:a11y`): axe-core gate ships in 0003.
 - Additional PJM zones beyond DOM ship in 0004.
 - ISOs beyond PJM remain out of scope per AGENTS.md.

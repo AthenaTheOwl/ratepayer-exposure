@@ -1,4 +1,4 @@
-# Design — 0001 Foundation
+# Design: 0001 Foundation
 
 ## Architecture sketch
 
@@ -64,9 +64,9 @@ the computation is fixed before the build can ship.
 
 Each assumption is tagged with one of:
 
-- `conservative` — biases toward smaller delta
-- `median` — uses median of published estimates
-- `upper-bound` — biases toward larger delta
+- `conservative`: biases toward smaller delta
+- `median`: uses median of published estimates
+- `upper-bound`: biases toward larger delta
 
 The methodology page renders this tag next to each assumption. The
 charter pins the choices so they cannot be quietly swapped.

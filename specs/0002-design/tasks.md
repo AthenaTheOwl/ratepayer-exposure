@@ -1,9 +1,9 @@
-# Tasks — 0002 Design (v0.1)
+# Tasks: 0002 Design (v0.1)
 
 Two PRs. PR A lands the data + formula + sanity gate; PR B lands the
 pages + DEC-001 update + stale-data warning.
 
-## PR A — data, formula, sanity-bounds gate
+## PR A: data, formula, sanity-bounds gate
 
 - [ ] Add `package.json` (Astro, TypeScript, tsx, vitest) and
       `astro.config.mjs` matching spec 0001 PR 1
@@ -25,7 +25,7 @@ pages + DEC-001 update + stale-data warning.
 - [ ] Wire `npm run test`, `npm run check:bounds`, and `npm run
       check:stale-data` in `package.json`
 
-## PR B — pages + methodology + verification
+## PR B: pages + methodology + verification
 
 - [ ] Update `decisions/DEC-001-assumption-charter.md` to list every
       assumption used by `bill_delta.ts` with its tag

@@ -1,4 +1,4 @@
-# AGENTS.md — ratepayer-exposure
+# AGENTS.md: ratepayer-exposure
 
 Operating contract for AI agents working in this repo.
 

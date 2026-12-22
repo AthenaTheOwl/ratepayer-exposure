@@ -9,19 +9,19 @@ gate skeletons, one placeholder page. No calculator yet.
 
 ## Files changed
 
-- `package.json` (new) — Astro plus TypeScript plus cheerio (for the
+- `package.json` (new): Astro plus TypeScript plus cheerio (for the
   citation scan). No vitest yet; that lands with the model in PR 2.
-- `astro.config.mjs` (new) — site URL placeholder, output static.
-- `decisions/DEC-001-assumption-charter.md` (new) — defines the three
+- `astro.config.mjs` (new): site URL placeholder, output static.
+- `decisions/DEC-001-assumption-charter.md` (new): defines the three
   assumption tags (conservative / median / upper-bound) and the rule
   that the methodology page renders the tag next to each assumption.
-- `scripts/voice_lint.mjs` (new) — node script, banned-word list per
+- `scripts/voice_lint.mjs` (new): node script, banned-word list per
   portfolio.
-- `scripts/check_citations.mjs` (new) — builds the site, walks `dist/`,
+- `scripts/check_citations.mjs` (new): builds the site, walks `dist/`,
   parses HTML with cheerio, asserts every numeric span has an adjacent
   `<cite>` reference. Skeleton in this PR: runs, accepts pages with
   no numbers.
-- `src/pages/placeholder.astro` (new) — a single page so `astro build`
+- `src/pages/placeholder.astro` (new): a single page so `astro build`
   has something to render.
 
 ## Verification
