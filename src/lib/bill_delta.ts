@@ -117,10 +117,10 @@ export const ZIP_TO_LDA: ZipToLdaMap = {
 //       capacity_price_usd_per_mw_day     # zone's BRA resource clearing price
 //     - baseline_price_usd_per_mw_day     # same zone, 2024/2025 BRA ($28.92)
 //
-// 2026-2028 are cleared BRA prices, read from PJM's BRA reports. every
-// LDA cleared at the price cap in all three auctions, so DOM and COMED
-// equal the RTO price. 2029 and 2030 have no auction result yet; their
-// prices are assumptions (price_basis "assumption"), see DEC-003.
+// 2026-2029 are cleared BRA prices, read from PJM's BRA reports. every
+// LDA cleared at the price cap in all four auctions, so DOM and COMED
+// equal the RTO price. 2030 has no auction result yet; its price is an
+// assumption (price_basis "assumption"), see DEC-003.
 const PJM_BRA_2024_25 =
   "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2024-2025/2024-2025-base-residual-auction-report.ashx";
 const PJM_BRA_2026_27 =
@@ -129,8 +129,8 @@ const PJM_BRA_2027_28 =
   "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf";
 const PJM_BRA_2028_29 =
   "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf";
-const PJM_PARAMS_2029_30 =
-  "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf";
+const PJM_BRA_2029_30 =
+  "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf";
 const PJM_COLLAR_FILING_ER26_1556 =
   "https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9481/20260227-er26-1556-000.pdf";
 
@@ -143,7 +143,8 @@ function rateRow(
   price_basis: PriceBasis,
   capacity_price_usd_per_mw_day: number,
   tag: AssumptionTag,
-  source_url: string
+  source_url: string,
+  retrieved = "2026-10-20"
 ): LdaRateRecord {
   return {
     delivery_year,
@@ -157,29 +158,27 @@ function rateRow(
     tag,
     source_url,
     baseline_source_url: PJM_BRA_2024_25,
-    retrieved_iso: "2026-10-20",
-    last_verified: "2026-10-20",
+    retrieved_iso: retrieved,
+    last_verified: retrieved,
   };
 }
 
 // one schedule for both zones: no LDA separated from the RTO price in
-// the 2026/27, 2027/28 or 2028/29 BRA, and the 2029/30 cap applies to
-// the RTO and every LDA.
+// any BRA from 2026/27 to 2029/30.
 //   2026  2026/2027 BRA cleared $329.17 (cap) in every LDA.     median
 //   2027  2027/2028 BRA cleared $333.44 (cap) in every LDA.     median
 //   2028  2028/2029 BRA cleared $325.00 (cap) in every LDA.     median
-//   2029  assumption: the posted 2029/2030 BRA cap, $337.83.    upper-bound
-//         the auction runs December 2026 and cannot clear higher.
+//   2029  2029/2030 BRA cleared $337.83 (cap) in every LDA.     median
 //   2030  assumption: the 2029/2030 cap carried forward.        conservative
 //         the collar ends with 2029/2030 (ER26-1556); PJM's
-//         no-cap simulations of the last three BRAs cleared at
+//         no-cap simulations of the 2026/27-2028/29 BRAs cleared at
 //         $388.57-$776.69, all above it.
 function schedule(): Record<BillDeltaYear, LdaRateRecord> {
   return {
     2026: rateRow("2026/2027", "cleared", 329.17, "median", PJM_BRA_2026_27),
     2027: rateRow("2027/2028", "cleared", 333.44, "median", PJM_BRA_2027_28),
     2028: rateRow("2028/2029", "cleared", 325.0, "median", PJM_BRA_2028_29),
-    2029: rateRow("2029/2030", "assumption", 337.83, "upper-bound", PJM_PARAMS_2029_30),
+    2029: rateRow("2029/2030", "cleared", 337.83, "median", PJM_BRA_2029_30, "2026-12-25"),
     2030: rateRow("2030/2031", "assumption", 337.83, "conservative", PJM_COLLAR_FILING_ER26_1556),
   };
 }
