@@ -10,9 +10,9 @@ import {
   ZIP_TO_LDA,
 } from "./bill_delta";
 
-// three reference cases: 2026, 2028 and 2030. since DEC-003 the price
-// rows are cleared BRA prices (2026-2028) and stated assumptions
-// (2029-2030), so the years no longer rise monotonically; 2028 (the
+// four reference cases: 2026, 2028, 2029 and 2030. since DEC-003 the price
+// rows are cleared BRA prices (2026-2029) and a stated assumption
+// (2030), so the years no longer rise monotonically; 2028 (the
 // 2028/29 BRA, $325.00) is the smallest and 2029-2030 the largest.
 // hand-computed against the inlined DOM data so any drift in either the
 // formula or the data trips the test. formula per DEC-002:
@@ -53,6 +53,15 @@ describe("billDelta — reference cases", () => {
     expect(r.delta_usd).toBeCloseTo(expectedDelta(2028), 2);
     expect(r.delta_usd).toBeCloseTo(31.34, 2);
     expect(r.delta_usd / r.baseline_usd).toBeLessThan(1.0);
+  });
+
+  it("2029: 2029/30 BRA, cleared at $337.83", () => {
+    const r = billDelta({ zip: "23219", year: 2029 });
+    expect(r.kind).toBe("ok");
+    if (r.kind !== "ok") return;
+    expect(r.delta_usd).toBeCloseTo(expectedDelta(2029), 2);
+    expect(r.delta_usd).toBeCloseTo(32.70, 2);
+    expect(PJM_LDA_RATES.DOM[2029].retrieved_iso).toBe("2026-12-25");
   });
 
   it("2030: assumption, 2029/30 cap carried forward", () => {
@@ -236,14 +245,14 @@ describe("data integrity", () => {
 //   2026/27 BRA report: every LDA $329.17 (cap).
 //   2027/28 BRA report: every LDA $333.44 (cap).
 //   2028/29 BRA report: every LDA $325.00 (cap).
-//   2029/30 planning parameters: cap $337.83, floor $181.91 (no auction yet).
+//   2029/30 BRA report, Table 3: every LDA $337.83 (cap).
 describe("capacity price inputs (DEC-003)", () => {
   const ldas = Object.keys(PJM_LDA_RATES) as Lda[];
   const PUBLISHED: Record<Year, { dy: string; price: number; basis: string }> = {
     2026: { dy: "2026/2027", price: 329.17, basis: "cleared" },
     2027: { dy: "2027/2028", price: 333.44, basis: "cleared" },
     2028: { dy: "2028/2029", price: 325.0, basis: "cleared" },
-    2029: { dy: "2029/2030", price: 337.83, basis: "assumption" },
+    2029: { dy: "2029/2030", price: 337.83, basis: "cleared" },
     2030: { dy: "2030/2031", price: 337.83, basis: "assumption" },
   };
 

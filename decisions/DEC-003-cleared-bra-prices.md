@@ -38,12 +38,13 @@ and a source URL for both the price and the baseline.
 | 2026 | 2026/2027 | $329.17 | $329.17 | cleared | `median` | [2026/2027 BRA report](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2026-2027/2026-2027-bra-report.pdf) (July 22, 2025) |
 | 2027 | 2027/2028 | $333.44 | $333.44 | cleared | `median` | [2027/2028 BRA report](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf) (December 17, 2025) |
 | 2028 | 2028/2029 | $325.00 | $325.00 | cleared | `median` | [2028/2029 BRA report](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf) (July 14, 2026) |
-| 2029 | 2029/2030 | $337.83 | $337.83 | assumption | `upper-bound` | [2029/2030 planning parameters](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf) (September 3, 2026) |
+| 2029 | 2029/2030 | $337.83 | $337.83 | cleared | `median` | [2029/2030 BRA report](https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf#page=11) (December 22, 2026) |
 | 2030 | 2030/2031 | $337.83 | $337.83 | assumption | `conservative` | [PJM filing, FERC docket ER26-1556](https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9481/20260227-er26-1556-000.pdf) (February 27, 2026) |
 
-All values were read from the PDFs on 2026-10-20.
+All values were read from the PDFs on 2026-10-20, except the 2029 row,
+read on 2026-12-25 from Table 3, printed page 8.
 
-**DOM and COMED.** In each of the three cleared auctions every LDA,
+**DOM and COMED.** In each of the four cleared auctions every LDA,
 DOM and COMED included, cleared at the cap with a $0.00 locational
 price adder (each report's "Offered and Cleared Megawatt and
 Associated Prices by LDA" table). The two zones therefore carry the
@@ -52,17 +53,16 @@ $269.92). Separation could return once the cap is lifted. PJM's no-cap
 simulations had DOM at $542.83 for 2027/28 and COMED at $776.69 for
 2028/29.
 
-**2029 (assumption, `upper-bound`).** The 2029/2030 BRA runs in
-December 2026 and has no result yet. The posted cap for the RTO and
-every LDA is $337.83/MW-day (UCAP) and the floor is $181.91. The
-auction cannot clear above the cap, so using it biases the row
-upward. The last three BRAs all cleared at their caps.
+**2029 (cleared, `median`).** Until December 22, 2026 this row held the
+posted 2029/2030 cap, $337.83/MW-day (UCAP), as an `upper-bound`
+assumption. The auction then cleared at that cap in every LDA, so the
+basis, tag and source changed and the price did not.
 
 **2030 (assumption, `conservative`).** The 2030/2031 BRA has no
 parameters posted. PJM's filing extends the price collar only through
 2029/2030 and says the VRR curve without the collar applies from
 2030/2031. The row carries the 2029/2030 cap forward. PJM's no-cap
-simulations of the last three auctions cleared at $388.57 (2026/27),
+simulations of the previous three auctions cleared at $388.57 (2026/27),
 $529.80 (2027/28) and $554.72 (2028/29) RTO-wide, all above it, so a
 flat $337.83 biases the row downward. This is not a forecast.
 
@@ -126,8 +126,9 @@ the 2028/2029 cap ($325.00) is below the 2027/2028 cap ($333.44).
 - **Final zonal prices.** The model uses BRA clearing prices.
   Replacing them with PJM's final zonal net load prices would bring in
   incremental auction results.
-- **2029/2030 BRA.** When it clears (scheduled December 2026), replace
-  the 2029 row with the cleared price and revisit the 2030 assumption.
+- **2030/2031.** PJM's 2029/2030 report says that auction was the final
+  one under the existing cap and floor (printed page 5). The 2030 row
+  keeps the $337.83 assumption until PJM posts parameters or a result.
 - **Calendar years.** A calendar-year bill spans two delivery years
   (January-May at the earlier price). This model maps one calendar
   year to one delivery year. It does not blend them.
@@ -137,3 +138,4 @@ the 2028/2029 cap ($325.00) is below the 2027/2028 cap ($333.44).
 | date | change |
 |---|---|
 | 2026-10-20 | DEC-003: price rows replaced with cleared 2026/27-2028/29 BRA prices and tagged 2029/2030 assumptions; year mapped to delivery year; baseline and price stored per row with sources. |
+| 2026-12-25 | 2029 row moved from the assumed cap to the cleared 2029/30 BRA price. Both are $337.83, so no estimate changed. |
